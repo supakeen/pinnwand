@@ -17,6 +17,12 @@ from pinnwand.database import manager, models
 
 log = logger.get_logger(__name__)
 
+# Extra lexer names accepted by the API and CLI alongside Pygments' primary
+# aliases (see issue #112).
+LEXER_ALIASES = {
+    "raku": "perl6",
+}
+
 
 def list_languages() -> Dict[str, str]:
     # Start with converting the pygments lexers index into a dict.
@@ -30,6 +36,10 @@ def list_languages() -> Dict[str, str]:
 
     # Add autodetection option
     lexers["autodetect"] = "Autodetect"
+
+    for alias, canonical in LEXER_ALIASES.items():
+        if canonical in lexers:
+            lexers[alias] = lexers[canonical]
 
     # Since dicts are sorted since Python 3.7 (and 3.6 per implementation
     # detail) and the Pygments ordering is a bit inane we sort and turn back

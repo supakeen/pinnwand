@@ -6,6 +6,7 @@ a little more complex.
 
 v1.7.0 (unreleased)
 *******************
+* Accept ``raku`` as an alias for the Perl6/Raku lexer (#112).
 * Added test cases for `defensive`.
 * Also catch numbers-in-domains.
 * Also catch uppercase-in-domains.
