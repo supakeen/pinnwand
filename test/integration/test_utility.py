@@ -97,6 +97,12 @@ def test_guess_language() -> None:
     )
 
 
+def test_lexer_alias_raku() -> None:
+    languages = utility.list_languages()
+    assert "raku" in languages
+    assert languages["raku"] == languages["perl6"]
+
+
 @pytest.mark.parametrize(
     "path,result",
     [
